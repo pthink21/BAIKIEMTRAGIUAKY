@@ -1,0 +1,28 @@
+@model Course
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+<h3 class="mb-4 text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Xóa học phần</h3>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-body">
+        <p>Bạn có chắc chắn muốn xóa học phần này không?</p>
+        <dl class="row">
+            <dt class="col-sm-3">Tên học phần</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Danh mục</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+            <dt class="col-sm-3">Số tín chỉ</dt>
+            <dd class="col-sm-9">@Model.Credits</dd>
+            <dt class="col-sm-3">Giảng viên</dt>
+            <dd class="col-sm-9">@Model.Lecturer</dd>
+        </dl>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Xác nhận xóa</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

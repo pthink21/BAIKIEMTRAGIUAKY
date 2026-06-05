@@ -1,0 +1,41 @@
+@model IEnumerable<Enrollment>
+@{
+    ViewData["Title"] = "Học phần của tôi";
+}
+
+<h2 class="mb-4"><i class="bi bi-bookmark-heart-fill text-primary"></i> Học phần của tôi</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Bạn chưa đăng ký học phần nào. <a asp-controller="Home" asp-action="Index">Xem danh sách học phần</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var enrollment in Model)
+        {
+            var course = enrollment.Course!;
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="@(string.IsNullOrEmpty(course.Image) ? "https://via.placeholder.com/400x220?text=Hoc+Phan" : course.Image)"
+                         class="card-img-top" alt="@course.Name" style="height: 180px; object-fit: cover;" />
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-secondary align-self-start mb-2">@course.Category?.Name</span>
+                        <h5 class="card-title">@course.Name</h5>
+                        <p class="mb-1"><i class="bi bi-person-badge"></i> @course.Lecturer</p>
+                        <p class="text-muted mb-2"><i class="bi bi-award"></i> @course.Credits tín chỉ</p>
+                        <p class="text-muted small"><i class="bi bi-calendar"></i> Đăng ký ngày @enrollment.EnrollDate.ToLocalTime().ToString("dd/MM/yyyy")</p>
+                        <form asp-controller="Enrollment" asp-action="Unenroll" asp-route-courseId="@course.Id" method="post" class="mt-auto">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm w-100">
+                                <i class="bi bi-x-circle"></i> Hủy đăng ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,182 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0"><i class="bi bi-speedometer2 text-primary"></i> Bảng điều khiển quản trị</h2>
+        <p class="text-muted mb-0">Tổng quan hoạt động hệ thống đăng ký học phần</p>
+    </div>
+    <a asp-controller="AdminCourses" asp-action="Index" class="btn btn-primary">
+        <i class="bi bi-gear"></i> Quản lý học phần
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card gradient-1 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase small">Tổng số học phần</div>
+                        <div class="display-5 fw-bold">@Model.TotalCourses</div>
+                    </div>
+                    <i class="bi bi-journal-bookmark-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card gradient-2 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase small">Tổng số sinh viên</div>
+                        <div class="display-5 fw-bold">@Model.TotalStudents</div>
+                    </div>
+                    <i class="bi bi-people-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card gradient-3 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase small">Tổng lượt đăng ký</div>
+                        <div class="display-5 fw-bold">@Model.TotalEnrollments</div>
+                    </div>
+                    <i class="bi bi-clipboard-check-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card gradient-4 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase small">Tổng số tín chỉ</div>
+                        <div class="display-5 fw-bold">@Model.TotalCredits</div>
+                    </div>
+                    <i class="bi bi-award-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0"><i class="bi bi-tags-fill text-primary"></i> Học phần theo danh mục</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Danh mục</th>
+                            <th class="text-end">Số học phần</th>
+                            <th>Tỉ lệ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ var max = Model.CategoryStatistics.Any() ? Model.CategoryStatistics.Max(x => x.CourseCount) : 0; }
+                        @foreach (var s in Model.CategoryStatistics)
+                        {
+                            var percent = max > 0 ? (s.CourseCount * 100 / max) : 0;
+                            <tr>
+                                <td>@s.CategoryName</td>
+                                <td class="text-end fw-bold">@s.CourseCount</td>
+                                <td style="width: 40%;">
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-primary" style="width: @percent%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0"><i class="bi bi-trophy-fill text-warning"></i> Học phần được đăng ký nhiều nhất</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Tên học phần</th>
+                            <th>Giảng viên</th>
+                            <th class="text-end">Lượt đăng ký</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.TopCourses.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">Chưa có dữ liệu</td></tr>
+                        }
+                        else
+                        {
+                            int rank = 1;
+                            foreach (var c in Model.TopCourses)
+                            {
+                                <tr>
+                                    <td>@rank</td>
+                                    <td>@c.CourseName</td>
+                                    <td class="text-muted">@c.Lecturer</td>
+                                    <td class="text-end"><span class="badge bg-success">@c.EnrollmentCount</span></td>
+                                </tr>
+                                rank++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0"><i class="bi bi-clock-history text-info"></i> Đăng ký gần đây</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sinh viên</th>
+                            <th>Học phần</th>
+                            <th>Thời gian</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.RecentEnrollments.Any())
+                        {
+                            <tr><td colspan="3" class="text-center text-muted py-3">Chưa có sinh viên đăng ký nào</td></tr>
+                        }
+                        else
+                        {
+                            foreach (var r in Model.RecentEnrollments)
+                            {
+                                <tr>
+                                    <td><i class="bi bi-person-circle text-secondary"></i> @r.StudentName</td>
+                                    <td>@r.CourseName</td>
+                                    <td class="text-muted">@r.EnrollDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

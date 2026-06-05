@@ -1,0 +1,58 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userprefs
+*.cache
+*.dll.config
+
+# Visual Studio
+.vs/
+.idea/
+*.swp
+
+# Rider
+*.DotSettings.user
+
+# Build outputs
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+
+# Publish
+publish/
+*.publishsettings
+
+# Test
+TestResults/
+coverage*
+
+# Logs
+*.log
+logs/
+startup.log
+app.log
+
+# Secrets & local config
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+
+# Local DB files
+*.mdf
+*.ldf
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Node (if any)
+node_modules/
+
+# User-specific files
+*.user
